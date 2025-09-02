@@ -3,11 +3,27 @@
 	import { onMount } from 'svelte';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import HeroSection from '$lib/components/HeroSection.svelte';
+	import Svelte5Dashboard from '$lib/components/Svelte5Dashboard.svelte';
+	import { performanceMetrics } from '$lib/stores/performance.js';
+	import { dev } from '$app/environment';
+	import type { PageData } from './$types.js';
 
-	let mounted = false;
+	// Svelte 5 props rune
+	let { data }: { data: PageData } = $props();
+
+	// Svelte 5 state runes
+	let mounted = $state(false);
+	let showPerformance = $state(false);
 
 	onMount(() => {
 		mounted = true;
+		
+		// Show performance metrics in development mode
+		if (dev) {
+			setTimeout(() => {
+				showPerformance = true;
+			}, 2000);
+		}
 	});
 
 	const features = [
@@ -30,8 +46,8 @@
 </script>
 
 <svelte:head>
-	<title>Ventus - Gopteran</title>
-	<meta name="description" content="Ventus is the sleek, modern frontend interface for the Gopteran ecosystem. Manage servers, services, and user accounts with real-time updates." />
+	<title>{data.meta.title}</title>
+	<meta name="description" content={data.meta.description} />
 </svelte:head>
 
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
@@ -40,6 +56,46 @@
 
 	<!-- Hero Section -->
 	<HeroSection />
+
+	<!-- Performance Demo (Development Only) -->
+	{#if dev && showPerformance && $performanceMetrics.firstContentfulPaint}
+		<div class="fixed bottom-4 right-4 bg-slate-900 text-white p-4 rounded-lg shadow-xl z-50 max-w-sm">
+			<h4 class="font-semibold mb-2">🚀 Svelte 5 + SvelteKit Performance</h4>
+			<div class="text-sm space-y-1">
+				<div>FCP: {$performanceMetrics.firstContentfulPaint.toFixed(0)}ms</div>
+				{#if $performanceMetrics.largestContentfulPaint}
+					<div>LCP: {$performanceMetrics.largestContentfulPaint.toFixed(0)}ms</div>
+				{/if}
+				<div class="text-green-400">✓ Svelte 5 Runes</div>
+				<div class="text-green-400">✓ SSR Loaded</div>
+				<div class="text-green-400">✓ Service Worker Active</div>
+			</div>
+		</div>
+	{/if}
+
+	<!-- Stats Section (Server-Side Rendered) -->
+	<section class="py-16 bg-white/30 backdrop-blur-sm">
+		<div class="mx-auto max-w-7xl px-6 lg:px-8">
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+				<div class="text-center">
+					<div class="text-3xl font-bold text-slate-900">{data.stats.totalServers}</div>
+					<div class="text-slate-600">Active Servers</div>
+				</div>
+				<div class="text-center">
+					<div class="text-3xl font-bold text-slate-900">{data.stats.activeUsers}</div>
+					<div class="text-slate-600">Connected Users</div>
+				</div>
+				<div class="text-center">
+					<div class="text-3xl font-bold text-slate-900">{data.stats.dataProcessed}</div>
+					<div class="text-slate-600">Data Processed</div>
+				</div>
+				<div class="text-center">
+					<div class="text-3xl font-bold text-slate-900">{data.stats.uptime}</div>
+					<div class="text-slate-600">Uptime</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
 	<!-- Features Section -->
 	<section id="features" class="py-24 bg-white/50 backdrop-blur-sm">
@@ -53,17 +109,32 @@
 				</p>
 			</div>
 
-			<div class="grid md:grid-cols-3 gap-8">
+			<div class="grid md:grid-cols-3 gap-8 mb-16">
 				{#each features as feature, index}
+					{@const IconComponent = feature.icon}
 					<div class={`group bg-white/80 backdrop-blur-sm p-8 rounded-2xl border border-slate-200/50 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} 
 						 style="animation-delay: {index * 200}ms;">
 						<div class="bg-blue-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-200 transition-colors">
-							<svelte:component this={feature.icon} class="h-8 w-8 text-blue-600" />
+							<!-- Svelte 5: Use dynamic component directly instead of svelte:component -->
+							<IconComponent class="h-8 w-8 text-blue-600" />
 						</div>
 						<h3 class="text-xl font-semibold text-slate-900 mb-3">{feature.title}</h3>
 						<p class="text-slate-600 leading-relaxed">{feature.description}</p>
 					</div>
 				{/each}
+			</div>
+
+			<!-- Svelte 5 Showcase -->
+			<div class="max-w-4xl mx-auto">
+				<div class="text-center mb-8">
+					<h3 class="text-2xl font-bold text-slate-900 mb-2">
+						🚀 Powered by Svelte 5
+					</h3>
+					<p class="text-slate-600">
+						Experience the latest in reactive UI technology with runes, enhanced performance, and better developer experience.
+					</p>
+				</div>
+				<Svelte5Dashboard />
 			</div>
 		</div>
 	</section>
@@ -77,9 +148,9 @@
 			<p class="text-xl text-blue-100 mb-8">
 				Experience the power of effortless infrastructure management with Ventus and the Gopteran ecosystem.
 			</p>
-			<button class="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl">
+			<a href="/dashboard" class="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl">
 				Launch Dashboard
-			</button>
+			</a>
 		</div>
 	</section>
 

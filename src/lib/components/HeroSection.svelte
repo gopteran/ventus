@@ -51,10 +51,10 @@
 					Manage servers, services, and user accounts with real-time updates and seamless interaction.
 				</p>
 				<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-					<button class="group bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center gap-2">
+					<a href="/dashboard" class="group bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center gap-2">
 						Access Dashboard
 						<ArrowRight class="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-					</button>
+					</a>
 					<button class="border-2 border-slate-300 hover:border-slate-400 text-slate-700 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 hover:bg-slate-50 hover:scale-105">
 						Learn About Gopteran
 					</button>
