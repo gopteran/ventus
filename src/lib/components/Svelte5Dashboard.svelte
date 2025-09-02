@@ -30,9 +30,9 @@
 		return { status: 'critical', color: 'red' };
 	});
 
-	let performanceScore = $derived(() => {
-		return Math.max(0, 100 - ((cpuUsage + memoryUsage) / 2));
-	});
+	let performanceScore = $derived(
+		Math.max(0, 100 - ((cpuUsage + memoryUsage) / 2))
+	);
 
 	// Svelte 5 effect rune for side effects
 	$effect(() => {
