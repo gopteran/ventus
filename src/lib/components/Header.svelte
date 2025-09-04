@@ -4,7 +4,7 @@
 	import { navigationMenuTriggerStyle } from '$lib/components/ui/navigation-menu/navigation-menu-trigger.svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	export let logo: string;
+	let props = $props();
 
 	type NavItem = {
 		title: string;
@@ -72,7 +72,7 @@
 <div class="mx-auto flex max-w-7xl items-center px-6 py-4">
 	<!-- Logo + Title -->
 	<div class="flex w-[50%] items-center space-x-3">
-		<img src={logo} alt="Ventus Logo" class="h-32 w-32" />
+		<img src={props.logo} alt="Ventus Logo" class="h-32 w-32" />
 		<h1 class="text-xl font-bold text-gray-900">Ventus</h1>
 	</div>
 
