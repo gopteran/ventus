@@ -1,0 +1,39 @@
+#!/usr/bin/env sh
+# Utilize the POSIX shell for compatibility across different environments.
+
+# Detect package manager (lockfile + binary availability)
+if [ -f yarn.lock ] && command -v yarn >/dev/null 2>&1; then
+    RUN="yarn run"
+elif [ -f pnpm-lock.yaml ] && command -v pnpm >/dev/null 2>&1; then
+    RUN="pnpm run"
+elif [ -f package-lock.json ] && command -v npm >/dev/null 2>&1; then
+    RUN="npm run"
+else
+    echo "❌ No supported package manager (yarn, pnpm, npm) found or not installed."
+    exit 1
+fi
+
+echo "📦 Using package manager: $RUN"
+
+# Define the project scripts to run
+CMDS="
+format
+lint
+check
+"
+
+for CMD in $CMDS; do
+    echo "▶️  Running: $RUN $CMD"
+    if ! sh -c "$RUN $CMD"; then
+        echo "❌ '$CMD' failed. Commit aborted."
+        exit 1
+    fi
+done
+
+# Detect auto-fixes or file changes
+if ! git diff --quiet; then
+    echo "⚠️  Files were modified during checks. Please re-stage and commit again."
+    exit 1
+fi
+
+echo "✅ All checks passed. Proceeding with commit."
