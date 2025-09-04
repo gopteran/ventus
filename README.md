@@ -21,10 +21,10 @@ The name “Ventus” comes from the Latin word for “wind”:
 
 ## Functional role
 
-- **User Interface:** Provides a rich, interactive GUI for managing servers, services, and user accounts.  
-- **Real-time Updates:** Integrates with backend APIs to deliver live status, notifications, and logs.  
-- **Accessibility & Responsiveness:** Designed for usability across devices and screen sizes.  
-- **Extensibility:** Built on SvelteKit to support future enhancements, modular features, and theming.  
+- **User Interface:** Provides a rich, interactive GUI for managing servers, services, and user accounts.
+- **Real-time Updates:** Integrates with backend APIs to deliver live status, notifications, and logs.
+- **Accessibility & Responsiveness:** Designed for usability across devices and screen sizes.
+- **Extensibility:** Built on SvelteKit to support future enhancements, modular features, and theming.
 - **Secure Communication:** Interfaces securely with Carina and Remora to maintain system integrity.
 
 ## Design philosophy
