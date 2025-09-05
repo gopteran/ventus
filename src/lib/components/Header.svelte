@@ -3,6 +3,7 @@
 	import { cn } from '$lib/utils.js';
 	import { navigationMenuTriggerStyle } from '$lib/components/ui/navigation-menu/navigation-menu-trigger.svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import LightSwitch from '$lib/components/LightSwitch.svelte';
 
 	let props = $props();
 
@@ -73,7 +74,7 @@
 	<!-- Logo + Title -->
 	<div class="flex w-[50%] items-center space-x-3">
 		<img src={props.logo} alt="Ventus Logo" class="h-32 w-32" />
-		<h1 class="text-xl font-bold text-gray-900">Ventus</h1>
+		<h1 class="text-xl font-bold">Ventus</h1>
 	</div>
 
 	<!-- Nav menu -->
@@ -104,4 +105,5 @@
 			</NavigationMenu.Item>
 		</NavigationMenu.List>
 	</NavigationMenu.Root>
+	<LightSwitch />
 </div>

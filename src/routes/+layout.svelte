@@ -4,10 +4,11 @@
 	import Header from '$lib/components/Header.svelte';
 	import { Toaster } from '$lib/components/ui/sonner/index.js';
 	import Footer from '$lib/components/Footer.svelte';
-
+	import { ModeWatcher } from 'mode-watcher';
 	let { children } = $props();
 </script>
 
+<ModeWatcher />
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
