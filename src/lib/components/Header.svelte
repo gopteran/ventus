@@ -3,6 +3,7 @@
 	import { cn } from '$lib/utils.js';
 	import { navigationMenuTriggerStyle } from '$lib/components/ui/navigation-menu/navigation-menu-trigger.svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import { resolve } from '$app/paths';
 	import LightSwitch from '$lib/components/LightSwitch.svelte';
 
 	let props = $props();
@@ -48,8 +49,9 @@
 	<li>
 		<NavigationMenu.Link>
 			{#snippet child()}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- external links are absolute URLs; internal ones go through resolve() -->
 				<a
-					{href}
+					href={external ? href : resolve(href as '/')}
 					target={external ? '_blank' : '_self'}
 					class={cn(
 						'block space-y-1 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
@@ -64,6 +66,7 @@
 						</p>
 					{/if}
 				</a>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{/snippet}
 		</NavigationMenu.Link>
 	</li>
@@ -99,7 +102,7 @@
 			<NavigationMenu.Item>
 				<NavigationMenu.Link>
 					{#snippet child()}
-						<a href="/docs" class={navigationMenuTriggerStyle()}>Docs</a>
+						<a href={resolve('/docs' as '/')} class={navigationMenuTriggerStyle()}>Docs</a>
 					{/snippet}
 				</NavigationMenu.Link>
 			</NavigationMenu.Item>
